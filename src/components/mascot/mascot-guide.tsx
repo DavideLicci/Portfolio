@@ -221,7 +221,7 @@ export function MascotGuide({ id, variant, onClose, onReact }: MascotGuideProps)
           placeholder={dict.placeholder}
           autoComplete="off"
           maxLength={120}
-          className="min-w-0 flex-1 rounded-lg border border-line-strong bg-bg px-3 py-2 text-base text-fg placeholder:text-muted/60 focus-visible:border-accent focus-visible:outline-none sm:text-sm"
+          className="min-w-0 flex-1 rounded-lg border border-line-strong bg-bg px-3 py-2 text-base text-fg placeholder:text-muted/80 focus-visible:border-accent focus-visible:outline-none sm:text-sm"
         />
         <button
           type="submit"

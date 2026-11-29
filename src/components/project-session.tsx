@@ -20,7 +20,11 @@ export function ProjectSession({ lines, title, className = "" }: ProjectSessionP
       </div>
       {/* Il JetBrains Mono di Google Fonts non ha i caratteri dei riquadri (╔═║): qui servono
           i monospace di sistema, che li hanno della stessa larghezza delle lettere. */}
-      <pre className="overflow-x-auto p-4 text-[0.7rem] leading-[1.3] sm:p-5 sm:text-xs">
+      <pre
+        tabIndex={0}
+        aria-label={title}
+        className="overflow-x-auto p-4 text-[0.7rem] leading-[1.3] sm:p-5 sm:text-xs"
+      >
         <code className="[font-family:'Cascadia_Mono',Consolas,Menlo,'DejaVu_Sans_Mono','Liberation_Mono','Courier_New',monospace]">
           {lines.map((line, index) => (
             <span

@@ -134,7 +134,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   <span aria-hidden className="font-mono text-accent">
                     ▹
                   </span>
-                  {item}
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{item}</span>
                 </li>
               ))}
             </ul>

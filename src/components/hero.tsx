@@ -69,7 +69,7 @@ const chip =
 
 function Portrait({ dict }: { dict: HeroDict }) {
   return (
-    <div className="relative mx-auto w-56 animate-rise [animation-delay:120ms] sm:w-72 lg:w-80">
+    <div className="relative mx-auto w-[min(14rem,70vw)] animate-rise [animation-delay:120ms] sm:w-72 lg:w-80">
       <div aria-hidden className="absolute -inset-8 rounded-[2.5rem] bg-accent/15 blur-3xl" />
       <div
         aria-hidden

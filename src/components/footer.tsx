@@ -11,7 +11,7 @@ export function Footer({ dict }: { dict: Dictionary["footer"] }) {
         <p className="text-center font-mono text-xs text-muted sm:text-left">
           © {profile.name} · {dict.madeWith}
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <MascotToggle />
           <a
             href={profile.github.url}

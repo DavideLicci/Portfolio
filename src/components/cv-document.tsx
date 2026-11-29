@@ -138,7 +138,7 @@ export function CvDocument({ lang, dict, privateDetails }: CvDocumentProps) {
         </div>
       </div>
 
-      <p className="mt-6 border-t border-[#d9e2ec] pt-3 text-[7.5pt] leading-snug text-[#7b8794]">{cv.consent}</p>
+      <p className="mt-6 border-t border-[#d9e2ec] pt-3 text-[7.5pt] leading-snug text-[#52606d]">{cv.consent}</p>
     </article>
   );
 }

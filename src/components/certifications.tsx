@@ -26,7 +26,7 @@ export function Certifications({ index, lang, dict }: CertificationsProps) {
             <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-bg text-accent">
               <Award className="size-4" aria-hidden />
             </span>
-            <div className="min-w-0">
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="font-mono text-xs text-accent">
                 {cert.issuer} · {cert.year}
               </p>

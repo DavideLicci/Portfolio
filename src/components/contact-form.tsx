@@ -186,7 +186,7 @@ function TextField({
   const id = `contact-${field}`;
   const errorId = `${id}-error`;
   const inputClass =
-    "w-full rounded-lg border border-line-strong bg-bg px-4 py-3 text-base text-fg transition-colors placeholder:text-muted/60 hover:border-muted focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 aria-[invalid=true]:border-danger";
+    "w-full rounded-lg border border-line-strong bg-bg px-4 py-3 text-base text-fg transition-colors placeholder:text-muted/80 hover:border-muted focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 aria-[invalid=true]:border-danger";
 
   const shared = {
     id,

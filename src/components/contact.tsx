@@ -31,7 +31,7 @@ export function Contact({ index, lang, dict }: ContactProps) {
             className="group mt-8 flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent/60"
           >
             <GithubIcon className="size-8 shrink-0 text-fg" />
-            <span className="flex-1">
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <span className="block font-mono text-sm text-fg">
                 github.com/{profile.github.username}
               </span>
@@ -48,7 +48,7 @@ export function Contact({ index, lang, dict }: ContactProps) {
             className="group mt-4 flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent/60"
           >
             <FileText className="size-8 shrink-0 text-fg" aria-hidden />
-            <span className="flex-1">
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               <span className="block font-mono text-sm text-fg">{dict.cvTitle}</span>
               <span className="block text-sm text-muted">{dict.cvCta}</span>
             </span>

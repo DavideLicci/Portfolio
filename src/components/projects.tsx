@@ -77,7 +77,7 @@ export function Projects({ index, lang, dict }: ProjectsProps) {
               </div>
 
               {screens && (
-                <div aria-hidden className="relative mx-auto flex h-72 w-full max-w-sm items-start justify-center sm:h-80">
+                <div aria-hidden inert className="relative mx-auto flex h-72 w-full max-w-sm items-start justify-center sm:h-80">
                   <PhoneScreen
                     src={screens[0].src}
                     alt=""
@@ -96,7 +96,7 @@ export function Projects({ index, lang, dict }: ProjectsProps) {
               )}
 
               {preview && (
-                <div aria-hidden className="relative">
+                <div aria-hidden inert className="relative">
                   <ProjectSession
                     lines={preview}
                     title={`${project.slug}.exe`}

@@ -24,7 +24,7 @@ export function Journey({ index, dict }: JourneyProps) {
             {work.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-fg"
+                className="max-w-full rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs [overflow-wrap:anywhere] text-fg"
               >
                 {tag}
               </li>
@@ -45,7 +45,7 @@ function Points({ items }: { items: string[] }) {
           <span aria-hidden className="font-mono text-accent">
             ▹
           </span>
-          {point}
+          <span className="min-w-0 [overflow-wrap:anywhere]">{point}</span>
         </li>
       ))}
     </ul>
@@ -63,7 +63,7 @@ type StepProps = {
 
 function Step({ icon: Icon, period, role, org, last = false, children }: StepProps) {
   return (
-    <li className="reveal grid grid-cols-[2.5rem_1fr] gap-5">
+    <li className="reveal grid grid-cols-[2.5rem_1fr] gap-5 [&>*]:min-w-0">
       <div className="flex flex-col items-center">
         <span className="grid size-10 place-items-center rounded-full border border-line bg-surface text-accent">
           <Icon className="size-4" aria-hidden />
@@ -73,7 +73,7 @@ function Step({ icon: Icon, period, role, org, last = false, children }: StepPro
       <div className={last ? undefined : "pb-8"}>
         <div data-spotlight className="rounded-xl border border-line bg-surface/60 p-5 sm:p-6">
           <p className="font-mono text-sm text-accent">{period}</p>
-          <h3 className="mt-1 font-mono text-lg text-fg sm:text-xl">
+          <h3 className="mt-1 font-mono text-lg [overflow-wrap:anywhere] text-fg sm:text-xl">
             {role} <span className="text-muted">@ {org}</span>
           </h3>
           {children}

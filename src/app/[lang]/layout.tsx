@@ -5,6 +5,7 @@ import { MascotProvider } from "@/components/mascot/mascot-context";
 import { MascotDock } from "@/components/mascot/mascot-dock";
 import { SpotlightTracker } from "@/components/spotlight-tracker";
 import { certifications } from "@/content/certifications";
+import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { defaultLocale, hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -25,6 +26,8 @@ export async function generateMetadata({
   const { meta } = getDictionary(lang);
 
   return {
+    // Indirizzo base per i link assoluti (anteprima social, alternates).
+    metadataBase: new URL(profile.site),
     title: meta.title,
     description: meta.description,
     alternates: {

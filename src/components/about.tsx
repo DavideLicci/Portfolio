@@ -54,7 +54,7 @@ export function About({ index, role, dict }: AboutProps) {
           </pre>
         </div>
 
-        <ul className="reveal grid grid-cols-3 gap-3 self-start sm:gap-4 md:grid-cols-1">
+        <ul className="reveal grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-3 self-start sm:gap-4 md:grid-cols-1">
           {stats.map((stat) => (
             <li
               key={stat.label}

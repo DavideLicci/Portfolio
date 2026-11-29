@@ -81,7 +81,7 @@ export function Header({ lang, dict, showProjects, showCertifications }: HeaderP
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href={`${home}#top`}
-          className="rounded-md font-mono text-sm whitespace-nowrap text-fg transition-colors hover:text-accent"
+          className="min-w-0 truncate rounded-md font-mono text-sm whitespace-nowrap text-fg transition-colors hover:text-accent"
         >
           <span className="text-accent">~/</span>davide-licci
         </a>
@@ -110,7 +110,7 @@ export function Header({ lang, dict, showProjects, showCertifications }: HeaderP
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href={switchHref.startsWith(`/${otherLang}`) ? switchHref : `/${otherLang}`}
             hrefLang={otherLang}

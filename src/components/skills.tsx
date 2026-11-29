@@ -24,8 +24,8 @@ export function Skills({ index, dict }: SkillsProps) {
                   data-spotlight
                   className="rounded-xl border border-line bg-surface p-5"
                 >
-                  <span className="font-mono text-xs text-muted">{skill.file}</span>
-                  <span className="mt-8 block font-mono text-2xl text-fg">
+                  <span className="block font-mono text-xs [overflow-wrap:anywhere] text-muted">{skill.file}</span>
+                  <span className="mt-8 block font-mono text-2xl [overflow-wrap:anywhere] text-fg">
                     {skill.name}
                   </span>
                 </li>

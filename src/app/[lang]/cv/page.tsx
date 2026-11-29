@@ -42,7 +42,12 @@ export default async function CvPage({ params }: PageProps<"/[lang]/cv">) {
         </a>
       </div>
       {/* Su schermi stretti il foglio A4 scorre di lato invece di deformarsi. */}
-      <div className="overflow-x-auto print:overflow-visible">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={dict.cv.heading}
+        className="overflow-x-auto print:overflow-visible"
+      >
         <div className="min-w-[210mm] print:min-w-0">
           <CvDocument lang={lang} dict={dict} privateDetails={privateDetails} />
         </div>
