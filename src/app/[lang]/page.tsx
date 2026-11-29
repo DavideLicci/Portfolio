@@ -17,22 +17,27 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = getDictionary(lang);
-  // Le sezioni facoltative (vuote = nascoste) non devono lasciare buchi nella numerazione.
-  let count = 3;
+
+  // Numerazione in ordine di pagina; le sezioni facoltative vuote (nascoste) non lasciano buchi.
+  let count = 0;
   const next = () => String(++count).padStart(2, "0");
-  const certificationsIndex = certifications.length > 0 ? next() : "";
   const projectsIndex = projects.length > 0 ? next() : "";
+  const aboutIndex = next();
+  const skillsIndex = next();
+  const journeyIndex = next();
+  const certificationsIndex = certifications.length > 0 ? next() : "";
   const contactIndex = next();
 
+  // Ordine "Portfolio Grid" (skill UI/UX Pro Max): prima i lavori, poi chi sono, poi i contatti.
   return (
     <>
       <Hero lang={lang} dict={dict.hero} />
       <TechMarquee items={technologies.map((tech) => tech.name)} dict={dict.marquee} />
-      <About index="01" role={dict.hero.role} dict={dict.about} />
-      <Skills index="02" dict={dict.skills} />
-      <Journey index="03" dict={dict.journey} />
-      <Certifications index={certificationsIndex} lang={lang} dict={dict.certifications} />
       <Projects index={projectsIndex} lang={lang} dict={dict.projects} />
+      <About index={aboutIndex} role={dict.hero.role} dict={dict.about} />
+      <Skills index={skillsIndex} dict={dict.skills} />
+      <Journey index={journeyIndex} dict={dict.journey} />
+      <Certifications index={certificationsIndex} lang={lang} dict={dict.certifications} />
       <Contact index={contactIndex} lang={lang} dict={dict.contact} />
     </>
   );

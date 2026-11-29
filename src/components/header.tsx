@@ -25,11 +25,12 @@ export function Header({ lang, dict, showProjects, showCertifications }: HeaderP
   // Percorsi completi, così i link funzionano anche fuori dalla home (es. dalla pagina 404).
   const home = `/${lang}`;
   const links = [
+    // Stesso ordine delle sezioni nella home.
+    ...(showProjects ? [{ id: "projects", label: dict.projects }] : []),
     { id: "about", label: dict.about },
     { id: "skills", label: dict.skills },
     { id: "journey", label: dict.journey },
     ...(showCertifications ? [{ id: "certifications", label: dict.certifications }] : []),
-    ...(showProjects ? [{ id: "projects", label: dict.projects }] : []),
     { id: "contact", label: dict.contact },
   ];
   const sectionIds = links.map((link) => link.id).join(",");

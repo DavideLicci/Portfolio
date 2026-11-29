@@ -38,7 +38,7 @@ const it = {
     paragraphs: [
       "Sono Davide e dal 2025 studio Ingegneria dell'informazione per videogiochi e realtà virtuale all'Università Politecnica delle Marche. Prima ho frequentato l'indirizzo Informatica all'I.I.S. «G. Marconi – E. Pieralisi» di Jesi.",
       "Nel 2024 ho fatto lo stage in Loccioni: ero il project manager di un banco prova per iniettori benzina e ho aiutato a sviluppare il codice C# di un sistema pick and place. Lì ho visto come il software diventa qualcosa che gira su macchine vere.",
-      "Mi interessano la simulazione, la realtà virtuale e i serious game, soprattutto quando servono a qualcosa di concreto, come formare chi lavora su un macchinario. Più sotto trovi i progetti a cui ho lavorato.",
+      "Mi interessano la simulazione, la realtà virtuale e i serious game, soprattutto quando servono a qualcosa di concreto, come formare chi lavora su un macchinario. I progetti a cui ho lavorato li trovi qui sopra.",
     ],
     facts: {
       role: "ruolo",

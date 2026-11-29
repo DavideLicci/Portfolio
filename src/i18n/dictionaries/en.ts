@@ -40,7 +40,7 @@ const en: Dictionary = {
     paragraphs: [
       "I'm Davide, and since 2025 I've been studying Information Engineering for Video Games and Virtual Reality at the Polytechnic University of Marche. Before that I attended the Computer Science track at I.I.S. «G. Marconi – E. Pieralisi» in Jesi, Italy.",
       "In 2024 I did my internship at Loccioni: I was the project manager for a gasoline injector test bench and helped develop the C# code for a pick-and-place system. It showed me how software turns into something that runs on real machines.",
-      "I'm into simulation, virtual reality and serious games, especially when they serve a real purpose, like training people who work on a machine. Further down you'll find the projects I've worked on.",
+      "I'm into simulation, virtual reality and serious games, especially when they serve a real purpose, like training people who work on a machine. You'll find the projects I've worked on just above.",
     ],
     facts: {
       role: "role",

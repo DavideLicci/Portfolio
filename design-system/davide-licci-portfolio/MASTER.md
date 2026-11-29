@@ -78,7 +78,7 @@ rispetta `prefers-reduced-motion`.
 - Ordine consigliato: **Hero (nome/ruolo) → Progetti → Chi sono → Contatti**
 - "Visuals first": i lavori con immagini vengono prima della biografia
 - CTA: sulla card del progetto + contatti in fondo
-- **Stato attuale:** Progetti è la 5ª sezione (dopo Chi sono, Competenze, Percorso, Certificazioni) — spostamento proposto, in attesa di decisione
+- **Applicato il 2026-11-29:** Hero → nastro tecnologie → Progetti → Chi sono → Competenze → Percorso → Certificazioni → Contatti (menu nello stesso ordine)
 
 ---
 
@@ -110,4 +110,5 @@ Il nastro delle tecnologie si ferma con hover, focus o il pulsante pausa.
 - [x] Nessuno scroll orizzontale a 375 px, 820 px, 1280 px, in orizzontale (812×375) e con testo al 200%
 - [x] `prefers-reduced-motion` rispettato
 - [x] Immagini con `next/image`, foto dell'hero precaricata, anteprima Open Graph, sitemap e robots
-- [ ] Decidere: font del testo (Geist o IBM Plex Sans) e posizione della sezione Progetti
+- [x] Sezione Progetti subito dopo l'hero
+- [ ] Decidere: font del testo (Geist o IBM Plex Sans)
