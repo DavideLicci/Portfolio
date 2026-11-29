@@ -163,7 +163,7 @@ export function MascotGuide({ id, variant, onClose, onReact }: MascotGuideProps)
           type="button"
           onClick={onClose}
           aria-label={dict.close}
-          className="-mr-2 grid size-9 place-items-center rounded-lg text-muted transition-colors hover:text-accent"
+          className="-mr-2 grid size-11 place-items-center rounded-lg text-muted transition-colors hover:text-accent"
         >
           <X className="size-4" aria-hidden />
         </button>
@@ -172,7 +172,7 @@ export function MascotGuide({ id, variant, onClose, onReact }: MascotGuideProps)
       <div
         ref={logRef}
         aria-live="polite"
-        className="max-h-56 space-y-2 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed"
+        className="max-h-56 space-y-2 overflow-y-auto px-4 py-3 font-mono text-sm leading-relaxed"
       >
         {log.map((entry, index) => (
           <div
@@ -195,13 +195,13 @@ export function MascotGuide({ id, variant, onClose, onReact }: MascotGuideProps)
         ))}
       </div>
 
-      <ul className="flex flex-wrap gap-1.5 px-4 pb-3">
+      <ul className="flex flex-wrap gap-2 px-4 pb-3">
         {chips.map((intent) => (
           <li key={intent}>
             <button
               type="button"
               onClick={() => answer(intent, dict.chips[intent])}
-              className="min-h-8 rounded-full border border-line px-2.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-accent hover:text-accent"
+              className="min-h-11 rounded-full border border-line px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent sm:min-h-9"
             >
               {dict.chips[intent]}
             </button>

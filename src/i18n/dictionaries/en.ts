@@ -123,6 +123,7 @@ const en: Dictionary = {
     cvTitle: "Curriculum vitae",
     cvCta: "Read it online or download the PDF",
     form: {
+      requiredNote: "Fields marked * are required.",
       name: "Name",
       namePlaceholder: "Jane Smith",
       email: "Email",

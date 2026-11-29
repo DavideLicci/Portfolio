@@ -35,7 +35,7 @@ export function About({ index, role, dict }: AboutProps) {
 
           <pre className="mt-8 overflow-x-auto rounded-xl border border-line bg-surface p-5 font-mono text-sm leading-7">
             <code>
-              <span className="text-[#c792ea]">const</span>
+              <span className="text-syntax-keyword">const</span>
               <span className="text-fg"> davide </span>
               <span className="text-muted">= {"{"}</span>
               {"\n"}

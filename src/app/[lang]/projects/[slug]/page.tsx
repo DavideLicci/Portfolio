@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-14 [&>*]:min-w-0">
           <section className="reveal" aria-labelledby="about-game">
             <h2 id="about-game" className="font-mono text-xl text-fg">
-              <span className="text-accent">## </span>
+              <span aria-hidden className="text-accent">## </span>
               {dict.aboutGame}
             </h2>
             <div className="mt-4 space-y-4 leading-relaxed text-muted">
@@ -116,16 +116,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               data-spotlight
               className="mt-8 rounded-xl border border-line border-l-accent bg-surface p-5 sm:border-l-2"
             >
-              <h2 className="font-mono text-sm tracking-widest text-accent uppercase">
+              <h3 className="font-mono text-sm tracking-widest text-accent uppercase">
                 {dict.role}
-              </h2>
+              </h3>
               <p className="mt-2 leading-relaxed text-fg">{project.role[lang]}</p>
             </div>
           </section>
 
           <section className="reveal" aria-labelledby="highlights">
             <h2 id="highlights" className="font-mono text-xl text-fg">
-              <span className="text-accent">## </span>
+              <span aria-hidden className="text-accent">## </span>
               {dict.highlights}
             </h2>
             <ul className="mt-4 space-y-3 text-muted">
@@ -139,9 +139,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               ))}
             </ul>
 
-            <h2 className="mt-8 font-mono text-sm tracking-widest text-muted uppercase">
+            <h3 className="mt-8 font-mono text-sm tracking-widest text-muted uppercase">
               {dict.tech}
-            </h2>
+            </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {project.tech.map((tech) => (
                 <li
@@ -158,7 +158,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         {project.images && (
           <section className="reveal mt-20" aria-labelledby="screens">
             <h2 id="screens" className="font-mono text-xl text-fg">
-              <span className="text-accent">## </span>
+              <span aria-hidden className="text-accent">## </span>
               {dict.screens}
             </h2>
             <ul className="mt-6 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-4">
@@ -179,7 +179,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         {project.session && (
           <section className="reveal mt-20" aria-labelledby="session">
             <h2 id="session" className="font-mono text-xl text-fg">
-              <span className="text-accent">## </span>
+              <span aria-hidden className="text-accent">## </span>
               {dict.session}
             </h2>
             <p className="mt-2 text-sm text-muted">

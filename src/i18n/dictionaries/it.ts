@@ -121,6 +121,7 @@ const it = {
     cvTitle: "Curriculum vitae",
     cvCta: "Leggilo online o scaricalo in PDF",
     form: {
+      requiredNote: "I campi con * sono obbligatori.",
       name: "Nome",
       namePlaceholder: "Mario Rossi",
       email: "Email",

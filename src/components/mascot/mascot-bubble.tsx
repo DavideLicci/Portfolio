@@ -11,7 +11,7 @@ export function MascotBubble({ message, placement, className = "" }: MascotBubbl
   return (
     <div role="status" aria-live="polite" className={className}>
       <p
-        className={`relative rounded-xl border border-line bg-surface px-3 py-2 font-mono text-xs leading-snug text-fg shadow-lg shadow-black/40 transition-[opacity,translate] duration-300 ${
+        className={`relative rounded-xl border border-line bg-surface px-3 py-2 font-mono leading-snug text-fg ${placement === "side" ? "text-sm" : "text-xs"} shadow-lg shadow-black/40 transition-[opacity,translate] duration-300 ${
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
         }`}
       >

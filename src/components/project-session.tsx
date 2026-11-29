@@ -10,12 +10,12 @@ type ProjectSessionProps = {
 export function ProjectSession({ lines, title, className = "" }: ProjectSessionProps) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-line bg-[#070a10] shadow-2xl shadow-black/40 ${className}`}
+      className={`overflow-hidden rounded-xl border border-line bg-terminal shadow-2xl shadow-black/40 ${className}`}
     >
       <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
-        <span aria-hidden className="size-3 rounded-full bg-[#ff5f57]" />
-        <span aria-hidden className="size-3 rounded-full bg-[#febc2e]" />
-        <span aria-hidden className="size-3 rounded-full bg-[#28c840]" />
+        <span aria-hidden className="size-3 rounded-full bg-dot-red" />
+        <span aria-hidden className="size-3 rounded-full bg-dot-yellow" />
+        <span aria-hidden className="size-3 rounded-full bg-dot-green" />
         <span className="ml-2 truncate font-mono text-xs text-muted">{title}</span>
       </div>
       {/* Il JetBrains Mono di Google Fonts non ha i caratteri dei riquadri (╔═║): qui servono

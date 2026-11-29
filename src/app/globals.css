@@ -12,6 +12,12 @@
   --color-accent-hover: #4ade80;
   --color-accent-ink: #04130a;
   --color-danger: #f87171;
+  --color-syntax-keyword: #c792ea;
+  --color-terminal: #070a10;
+  --color-device: #20283a;
+  --color-dot-red: #ff5f57;
+  --color-dot-yellow: #febc2e;
+  --color-dot-green: #28c840;
 
   --animate-blink: blink 1.1s steps(1) infinite;
   --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -271,4 +277,26 @@ html[data-pointer="fine"] [data-spotlight]::after {
     color: inherit;
     text-decoration: none;
   }
+}
+
+/* Titoli bilanciati e paragrafi senza parole orfane (dove il browser lo supporta). */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Niente ritardo del tocco sui controlli. */
+a,
+button,
+input,
+textarea,
+select,
+label {
+  touch-action: manipulation;
 }

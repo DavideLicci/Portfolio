@@ -22,10 +22,10 @@ export function Skills({ index, dict }: SkillsProps) {
                 <li
                   key={skill.name}
                   data-spotlight
-                  className="group rounded-xl border border-line bg-surface p-5 transition-[translate] duration-200 hover:-translate-y-1"
+                  className="rounded-xl border border-line bg-surface p-5"
                 >
                   <span className="font-mono text-xs text-muted">{skill.file}</span>
-                  <span className="mt-8 block font-mono text-2xl text-fg transition-colors group-hover:text-accent">
+                  <span className="mt-8 block font-mono text-2xl text-fg">
                     {skill.name}
                   </span>
                 </li>

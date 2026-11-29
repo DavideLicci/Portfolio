@@ -99,6 +99,7 @@ export function ContactForm({ dict }: { dict: FormDict }) {
       onFocus={() => emitMascot("form-focus")}
       className="space-y-5 rounded-xl border border-line bg-surface p-5 sm:p-7"
     >
+      <p className="text-sm text-muted">{dict.requiredNote}</p>
       <TextField
         field="name"
         label={dict.name}
@@ -206,6 +207,9 @@ function TextField({
     <div>
       <label htmlFor={id} className="mb-2 block font-mono text-sm text-fg">
         {label}
+        <span aria-hidden className="ml-1 text-accent">
+          *
+        </span>
       </label>
       {multiline ? (
         <textarea {...shared} rows={5} maxLength={5000} className={`${inputClass} resize-y`} />

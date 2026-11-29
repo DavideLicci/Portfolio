@@ -109,7 +109,7 @@ function Portrait({ dict }: { dict: HeroDict }) {
         <span className="text-muted">whoami</span>
         <br />
         <span className="text-fg">davide-licci</span>
-        <span className="animate-blink text-accent">▍</span>
+        <span className="text-accent">▍</span>
       </div>
     </div>
   );
