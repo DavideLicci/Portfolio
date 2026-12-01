@@ -25,7 +25,17 @@ type MascotGuideProps = {
   onReact: (state: MascotState) => void;
 };
 
-const CHIP_INTENTS = ["projects", "game", "app", "skills", "journey", "certifications", "contact"] as const;
+const CHIP_INTENTS = [
+  "projects",
+  "daddalo",
+  "reefguard",
+  "game",
+  "app",
+  "skills",
+  "journey",
+  "certifications",
+  "contact",
+] as const;
 const NAVIGATE_DELAY_MS = 700;
 
 // La guida: capisce la domanda con le parole chiave di guide-intents.ts,
@@ -45,7 +55,7 @@ export function MascotGuide({ id, variant, onClose, onReact }: MascotGuideProps)
   const chips = CHIP_INTENTS.filter(
     (intent) =>
       (intent !== "certifications" || hasCertifications) &&
-      ((intent !== "game" && intent !== "app") || hasProjects),
+      (!["game", "app", "reefguard", "daddalo"].includes(intent) || hasProjects),
   );
 
   useEffect(() => {

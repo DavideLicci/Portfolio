@@ -13,6 +13,8 @@ export type GuideIntent =
   | "certifications"
   | "projects"
   | "game"
+  | "reefguard"
+  | "daddalo"
   | "app"
   | "contact"
   | "github"
@@ -78,14 +80,25 @@ export const INTENTS: Record<GuideIntent, IntentDefinition> = {
   },
   projects: {
     // Niente parole generiche come "fatto" o "made": rubavano domande tipo "dove ha fatto lo stage?".
-    keywords: ["progetti", "progetto", "lavori", "portfolio", "esame", "esami", "projects", "project", "exam"],
+    // Le parole generiche sui giochi portano qui: i giochi ora sono due.
+    keywords: ["progetti", "progetto", "lavori", "portfolio", "esame", "esami", "projects", "project", "exam", "gioco", "giochi", "videogioco", "videogiochi", "game", "games", "28"],
     priority: 4,
     target: () => ({ kind: "section", id: "projects" }),
   },
   game: {
-    keywords: ["gioco", "giochi", "videogioco", "oltre il tempo", "detective", "avventura", "testuale", "oop", "oggetti", "28", "game", "games", "text adventure", "beyond time"],
+    keywords: ["oltre il tempo", "detective", "avventura", "testuale", "terminale", "oop", "oggetti", "text adventure", "beyond time", "terminal"],
     priority: 5,
     target: () => projectPage("oltre-il-tempo"),
+  },
+  reefguard: {
+    keywords: ["reefguard", "reef guard", "reef", "tower defense", "arduino", "plancia", "joystick", "arcade", "unity", "pixel art", "ux", "user experience", "grafica 2d", "cooperativa", "co op", "coop", "musica", "music", "menu", "barriera corallina", "coral"],
+    priority: 5,
+    target: () => projectPage("reefguard"),
+  },
+  daddalo: {
+    keywords: ["daddalo", "stampa 3d", "stampante", "stampanti", "laboratorio", "workshop", "gestionale", "negozio", "etsy", "mcp", "electron", "sqlite", "blender", "render", "filamento", "filamenti", "3d printing", "printer", "shop", "management"],
+    priority: 5,
+    target: () => projectPage("daddalo"),
   },
   app: {
     keywords: ["app", "applicazione", "applicazioni", "called it", "calledit", "flutter", "supabase", "previsioni", "scommesse", "mobile", "android", "prediction", "predictions"],

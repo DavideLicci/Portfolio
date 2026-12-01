@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { primaryButton } from "@/components/buttons";
 import { CountUp } from "@/components/count-up";
-import { PhoneScreen } from "@/components/phone-screen";
+import { isLandscape, ProjectScreen } from "@/components/project-screen";
 import { ProjectSession } from "@/components/project-session";
 import { getProject, projects } from "@/content/projects";
 import { hasLocale } from "@/i18n/config";
@@ -161,18 +161,35 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               <span aria-hidden className="text-accent">## </span>
               {dict.screens}
             </h2>
-            <ul className="mt-6 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-4">
-              {project.images.map((image) => (
-                <li key={image.src}>
-                  <PhoneScreen
-                    src={image.src}
-                    alt={image.alt[lang]}
-                    sizes="(min-width: 1024px) 230px, 45vw"
-                  />
-                  <p className="mt-3 text-center text-sm text-muted">{image.alt[lang]}</p>
-                </li>
-              ))}
-            </ul>
+            {project.images.every(isLandscape) ? (
+              // Screenshot orizzontali: due per riga, uno solo a tutta larghezza
+              <ul className="mt-6 grid gap-8 lg:grid-cols-2 [&>*]:min-w-0">
+                {project.images.map((image) => (
+                  <li key={image.src} className={project.images?.length === 1 ? "lg:col-span-2" : ""}>
+                    <ProjectScreen
+                      image={image}
+                      alt={image.alt[lang]}
+                      title={image.window ?? `${project.slug}.exe`}
+                      sizes={project.images?.length === 1 ? "(min-width: 1024px) 976px, 92vw" : "(min-width: 1024px) 480px, 92vw"}
+                    />
+                    <p className="mt-3 text-center text-sm text-muted">{image.alt[lang]}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="mt-6 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-4 [&>*]:min-w-0">
+                {project.images.map((image) => (
+                  <li key={image.src}>
+                    <ProjectScreen
+                      image={image}
+                      alt={image.alt[lang]}
+                      sizes="(min-width: 1024px) 230px, 45vw"
+                    />
+                    <p className="mt-3 text-center text-sm text-muted">{image.alt[lang]}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
 

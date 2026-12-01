@@ -4,7 +4,7 @@ import { projects } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { MascotSpot } from "./mascot/mascot-spot";
-import { PhoneScreen } from "./phone-screen";
+import { isLandscape, ProjectScreen } from "./project-screen";
 import { ProjectSession } from "./project-session";
 import { Section } from "./section";
 
@@ -23,7 +23,8 @@ export function Projects({ index, lang, dict }: ProjectsProps) {
       <MascotSpot variant="projects" className="mb-8" />
       <ul className="space-y-6">
         {projects.map((project) => {
-          // Nella card basta un assaggio: due schermate dell'app o un pezzo di partita.
+          // Nella card basta un assaggio: due schermate dell'app, uno screenshot del gioco
+          // o un pezzo di partita.
           const screens = project.images?.slice(0, 2);
           const preview = screens ? undefined : project.session?.slice(-4);
 
@@ -76,17 +77,29 @@ export function Projects({ index, lang, dict }: ProjectsProps) {
                 </p>
               </div>
 
-              {screens && (
+              {screens && isLandscape(screens[0]) && (
+                <div aria-hidden inert className="relative mx-auto w-full max-w-md py-2">
+                  <ProjectScreen
+                    image={screens[0]}
+                    alt=""
+                    title={screens[0].window ?? `${project.slug}.exe`}
+                    sizes="(min-width: 1024px) 448px, 90vw"
+                    className="-rotate-2 transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-3"
+                  />
+                </div>
+              )}
+
+              {screens && !isLandscape(screens[0]) && (
                 <div aria-hidden inert className="relative mx-auto flex h-72 w-full max-w-sm items-start justify-center sm:h-80">
-                  <PhoneScreen
-                    src={screens[0].src}
+                  <ProjectScreen
+                    image={screens[0]}
                     alt=""
                     sizes="180px"
                     className="relative z-10 w-36 -rotate-3 transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6 sm:w-40"
                   />
                   {screens[1] && (
-                    <PhoneScreen
-                      src={screens[1].src}
+                    <ProjectScreen
+                      image={screens[1]}
                       alt=""
                       sizes="180px"
                       className="mt-8 -ml-6 w-36 rotate-3 transition-transform duration-300 group-hover:rotate-6 sm:w-40"

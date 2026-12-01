@@ -58,6 +58,14 @@ export function CvDocument({ lang, dict, privateDetails }: CvDocumentProps) {
             </ul>
           </CvSection>
 
+          {/* L'esperienza sta nella colonna stretta: con quattro progetti il foglio resta di una pagina. */}
+          <CvSection title={cv.sections.experience}>
+            <CvEntry period={journey.work.period} title={journey.work.role} place={journey.work.org}>
+              <p className="mt-0.5 text-[9pt] text-[#52606d]">{journey.work.schedule}</p>
+              <CvPoints items={journey.work.points} />
+            </CvEntry>
+          </CvSection>
+
           <CvSection title={cv.sections.skills}>
             <div className="space-y-2.5">
               {skillGroups.map((group) => (
@@ -110,13 +118,6 @@ export function CvDocument({ lang, dict, privateDetails }: CvDocumentProps) {
             <CvEntry period={journey.school.period} title={cv.diploma} place={journey.school.org} />
           </CvSection>
 
-          <CvSection title={cv.sections.experience}>
-            <CvEntry period={journey.work.period} title={journey.work.role} place={journey.work.org}>
-              <p className="mt-0.5 text-[9pt] text-[#52606d]">{journey.work.schedule}</p>
-              <CvPoints items={journey.work.points} />
-            </CvEntry>
-          </CvSection>
-
           <CvSection title={cv.sections.projects}>
             {projects.map((project) => (
               <CvEntry
@@ -124,14 +125,12 @@ export function CvDocument({ lang, dict, privateDetails }: CvDocumentProps) {
                 period={project.year}
                 title={project.title}
                 place={[project.context[lang], project.grade, project.team[lang]].filter(Boolean).join(" · ")}
+                // Il titolo porta alla pagina del progetto: l'indirizzo per intero non ci sta
+                // in una riga, e quello del sito è già nei contatti.
+                href={`${profile.site}/${lang}/projects/${project.slug}`}
               >
-                <p className="mt-1 text-[9.5pt] leading-relaxed">{project.summary[lang]}</p>
-                <p className="mt-1 text-[9pt] text-[#52606d]">
-                  {project.tech.join(" · ")} —{" "}
-                  <a href={`${profile.site}/${lang}/projects/${project.slug}`}>
-                    {host(profile.site)}/{lang}/projects/{project.slug}
-                  </a>
-                </p>
+                <p className="mt-1 text-[9.5pt] leading-relaxed">{project.cvSummary[lang]}</p>
+                <p className="mt-1 text-[9pt] text-[#52606d]">{project.tech.join(" · ")}</p>
               </CvEntry>
             ))}
           </CvSection>
@@ -158,17 +157,27 @@ function CvEntry({
   period,
   title,
   place,
+  href,
   children,
 }: {
   period: string;
   title: string;
   place: string;
+  href?: string;
   children?: ReactNode;
 }) {
   return (
     <div className="break-inside-avoid">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="font-semibold text-[#0b0f17]">{title}</p>
+        <p className="font-semibold text-[#0b0f17]">
+          {href ? (
+            <a href={href}>
+              {title} <span className="text-[#15803d]">↗</span>
+            </a>
+          ) : (
+            title
+          )}
+        </p>
         <p className="shrink-0 font-mono text-[8.5pt] text-[#52606d]">{period}</p>
       </div>
       <p className="text-[9.5pt] text-[#3e4c59]">{place}</p>

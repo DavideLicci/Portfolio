@@ -61,6 +61,7 @@ Scala Tailwind (multipli di 4 px). Sezioni `py-20 sm:py-28`, contenuto `max-w-5x
 - **Card** cliccabili: bordo `line`, hover `border-accent/60`, link esteso su tutta la card; card **non** cliccabili: nessun effetto hover di "sollevamento"
 - **Campi**: bordo `line-strong`, focus `border-accent` + anello `accent/40`, testo 16 px, asterisco sui campi obbligatori, errori sotto il campo con `aria-describedby`
 - **Focus**: anello `accent` 2 px, offset 3 px; `scroll-padding-top: 5rem` perché l'header fisso (64 px) non copra mai l'elemento a fuoco
+- **Screenshot dei progetti** (`src/components/project-screen.tsx`): verticali in cornice da telefono (`device`), orizzontali in una finestra con barra a pallini come il terminale; il formato si deduce da `width`/`height` in `projects.ts`
 - **Contenuti che scorrono di lato** (terminale, foglio del CV): `tabIndex=0` + nome accessibile; anteprime decorative `aria-hidden` + `inert`
 
 ---
